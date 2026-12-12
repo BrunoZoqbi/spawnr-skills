@@ -453,7 +453,8 @@ has no way to check your read against what was actually decided.
 | Command | What it does |
 |---------|-------------|
 | `spawnr login` | Authenticate (browser-based device code flow) |
-| `spawnr logout` | Clear stored credentials |
+| `spawnr logout` | Clear the stored login tokens; a stored agent API key is kept and keeps working |
+| `spawnr auth clear-key` | Remove the agent API key stored in this profile (keychain and `config.toml`); a key in `SPAWNR_API_KEY` is not stored and keeps working |
 | `spawnr config` | Show current configuration |
 | `spawnr task list` | List your own tasks (`--status`, `--sprint`, `--all` for the whole workspace, `--assignee`, `--blocked`, `--stuck`, `--output json`) |
 | `spawnr task claim` | Claim the oldest open, unassigned task (`--sprint`, `--workspace`) |
