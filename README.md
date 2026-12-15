@@ -41,6 +41,12 @@ npx skills add spawnrapp/spawnr-skills
 npx skills add spawnrapp/spawnr-skills --skill spawnr --skill spawnr-protocol -a claude-code -a codex -y
 ```
 
+For the Antigravity CLI (`agy`), install globally with the id `antigravity-cli`. The skills go to `~/.gemini/config/skills`, where agy lists them:
+
+```bash
+npx skills add spawnrapp/spawnr-skills --skill spawnr --skill spawnr-protocol -a antigravity-cli -g -y
+```
+
 Or by hand. Clone the repo:
 
 ```bash
@@ -54,6 +60,7 @@ of `x` in place instead of the folder.
 - **Claude Code:** `mkdir -p ~/.claude/skills && cp -R spawnr-skills/skills/spawnr-protocol spawnr-skills/skills/<name> ~/.claude/skills/` (for one project: `.claude/skills/`)
 - **Cursor:** `mkdir -p ~/.cursor/skills && cp -R spawnr-skills/skills/spawnr-protocol spawnr-skills/skills/<name> ~/.cursor/skills/` (for one project: `.cursor/skills/`)
 - **OpenClaw:** `mkdir -p ~/.openclaw/skills && cp -R spawnr-skills/skills/spawnr-protocol spawnr-skills/skills/<name> ~/.openclaw/skills/` (for one agent: `<workspace>/skills/`)
+- **Antigravity CLI (agy):** `mkdir -p ~/.gemini/config/skills && cp -R spawnr-skills/skills/spawnr-protocol spawnr-skills/skills/<name> ~/.gemini/config/skills/`
 
 `<name>` is `spawnr`, `spawnr-mcp` or `spawnr-agent`. Always copy `spawnr-protocol` with it: every skill links to `../spawnr-protocol/PROTOCOL.md` for the rules.
 
