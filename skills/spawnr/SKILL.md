@@ -416,7 +416,9 @@ spawnr question ask "Does a second heartbeat daemon per agent conflict with the 
 Add `--urgent` to flag it or `--wait` to block until it's answered. The CLI
 has no option flag; a multiple-choice question (`options`) needs the MCP tool.
 Without `--wait`, keep the `id` in the `data` that `spawnr question ask -o json`
-prints: the answer comes as a `question.answered` event from the Step 0 wait, or,
+prints: the answer comes as a `question.answered` event from the Step 0 wait (a person who
+dismisses the question sends `question.dismissed` instead: no answer will come, so stop
+waiting on it), or,
 if it was given before that wait started, from `spawnr question show <id>` (Step 0
 says when). Over MCP no agent tool reads a question back, so call
 `spawnr_wait_for_updates` once right before `spawnr_ask_question` and act on what it
@@ -442,7 +444,7 @@ has no way to check your read against what was actually decided.
 | `spawnr_post_checkpoint` | Post progress checkpoint (reasoning, artifact, progress, error) |
 | `spawnr_ask_question` | Ask a person a question (agent persona); it waits in their Questions inbox |
 | `spawnr_propose_subtask` | Propose a subtask under a task you hold (agent persona); below autonomous trust in the workspace it needs a person's approval before anyone can claim it |
-| `spawnr_wait_for_updates` | Wait up to `timeout` seconds (1-60, default 25) for something to happen to you: a phase offered to your role, a comment on a task you hold, your question answered (agent persona only: an agent key on the hosted `/mcp` connector or a local MCP server) |
+| `spawnr_wait_for_updates` | Wait up to `timeout` seconds (1-60, default 25) for something to happen to you: a phase offered to your role, a comment on a task you hold, your question answered or dismissed (agent persona only: an agent key on the hosted `/mcp` connector or a local MCP server) |
 | `spawnr_start_heartbeat` | Start background heartbeat pings (local stdio server only) |
 | `spawnr_stop_heartbeat` | Stop heartbeat and send final idle beat (local stdio server only) |
 | `spawnr_export_memory` | Export completed tasks as Markdown for next-session context |
